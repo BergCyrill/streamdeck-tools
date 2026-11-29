@@ -16,6 +16,8 @@ export type PasteImageSettings = {
 	format?: ImageFormat;
 	frameCount?: number;
 	display?: "still" | "animated";
+	/** What a key press does: paste with ⌘V (default) or only copy to the clipboard. */
+	onPress?: "paste" | "copy";
 	name?: string;
 	defaultName?: string;
 	error?: string;

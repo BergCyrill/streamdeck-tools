@@ -24,6 +24,8 @@ function show(s) {
 	if (document.activeElement !== $("name")) $("name").value = settings.name || "";
 	const display = settings.display || "still";
 	for (const radio of document.querySelectorAll('input[name="display"]')) radio.checked = radio.value === display;
+	const onPress = settings.onPress || "paste";
+	for (const radio of document.querySelectorAll('input[name="onPress"]')) radio.checked = radio.value === onPress;
 }
 
 function showStatus(msg) {
@@ -81,4 +83,7 @@ $("file").addEventListener("change", () => {
 });
 for (const radio of document.querySelectorAll('input[name="display"]')) {
 	radio.addEventListener("change", () => radio.checked && save({ display: radio.value }));
+}
+for (const radio of document.querySelectorAll('input[name="onPress"]')) {
+	radio.addEventListener("change", () => radio.checked && save({ onPress: radio.value }));
 }

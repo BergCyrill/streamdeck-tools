@@ -14,6 +14,7 @@ function key(id = "k1"): KeyLike & { setImage: ReturnType<typeof vi.fn> } {
 		setImage: vi.fn(async () => {}),
 		setSettings: vi.fn(async () => {}),
 		showAlert: vi.fn(async () => {}),
+		showOk: vi.fn(async () => {}),
 	};
 }
 
@@ -186,7 +187,7 @@ describe("PasteImage missing stored image", () => {
 		const k = key();
 		await new PasteImage(d).handleKeyDown(k, configured);
 		expect(d.load).toHaveBeenCalledWith("src");
-		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/fish.gif");
+		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/fish.gif", { keystroke: true });
 	});
 });
 
@@ -196,8 +197,24 @@ describe("PasteImage key press", () => {
 		const k = key();
 		await new PasteImage(d).handleKeyDown(k, { ...configured, name: "my fish" });
 		expect(d.store.namedPath).toHaveBeenCalledWith(img, "my-fish");
-		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/my-fish.gif");
+		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/my-fish.gif", { keystroke: true });
 		expect(k.showAlert).not.toHaveBeenCalled();
+		expect(k.showOk).not.toHaveBeenCalled();
+	});
+
+	it("only copies to the clipboard and confirms when set to copy only", async () => {
+		const d = deps();
+		const k = key();
+		await new PasteImage(d).handleKeyDown(k, { ...configured, onPress: "copy" });
+		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/fish.gif", { keystroke: false });
+		expect(k.showOk).toHaveBeenCalled();
+		expect(k.showAlert).not.toHaveBeenCalled();
+	});
+
+	it("presses ⌘V when set to paste", async () => {
+		const d = deps();
+		await new PasteImage(d).handleKeyDown(key(), { ...configured, onPress: "paste" });
+		expect(d.paste).toHaveBeenCalledWith("/s/named/h1/fish.gif", { keystroke: true });
 	});
 
 	it("alerts without pasting when no image is configured", async () => {
