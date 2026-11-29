@@ -1,0 +1,80 @@
+version: "3"
+
+vars:
+  UUID: io.github.bergcyrill.streamdeck-tools
+  SD: "{{.UUID}}.sdPlugin"
+  HELPER: "{{.SD}}/bin/deckhelper"
+
+tasks:
+  install:
+    desc: Install npm dependencies
+    cmds:
+      - npm ci
+
+  build:helper:
+    desc: Compile the Swift helper (Apple Silicon, macOS 13+)
+    sources: ["helper/*.swift"]
+    generates: ["{{.HELPER}}"]
+    cmds:
+      - mkdir -p {{.SD}}/bin
+      - swiftc -O -target arm64-apple-macos13 helper/*.swift -o {{.HELPER}}
+      - codesign -s - --force {{.HELPER}}
+
+  build:
+    desc: Build the plugin (JS bundle + helper)
+    deps: [build:helper]
+    cmds:
+      - npx rollup -c
+
+  test:
+    desc: Run the test suite (overwrites the clipboard)
+    deps: [build:helper]
+    env:
+      CLIPBOARD_TESTS: "1"
+    cmds:
+      - npx vitest run
+
+  test:hook:
+    desc: Run the test suite without the clipboard tests (pre-commit)
+    deps: [build:helper]
+    cmds:
+      - npx vitest run
+
+  lint:
+    desc: Run linters and type checks
+    cmds:
+      - npx eslint .
+      - npx prettier --check .
+      - npx tsc --noEmit
+      - npx streamdeck validate {{.SD}}
+      - swiftc -typecheck -target arm64-apple-macos13 helper/*.swift
+
+  link:
+    desc: Link the plugin into the Stream Deck app (development)
+    status:
+      - test -L "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/{{.SD}}"
+    cmds:
+      - npx streamdeck link {{.SD}}
+
+  run:
+    desc: Build, link and restart the plugin in the Stream Deck app
+    deps: [build, link]
+    cmds:
+      - npx streamdeck restart {{.UUID}}
+
+  package:
+    desc: Build a .streamDeckPlugin file into dist/
+    deps: [build]
+    cmds:
+      - mkdir -p dist
+      - npx streamdeck pack {{.SD}} --output dist/ --force
+
+  fixtures:
+    desc: Regenerate the test image fixtures
+    cmds:
+      - swift scripts/make-fixtures.swift test/fixtures
+
+  icons:
+    desc: Regenerate the plugin icons
+    cmds:
+      - swift scripts/make-icons.swift {{.SD}}

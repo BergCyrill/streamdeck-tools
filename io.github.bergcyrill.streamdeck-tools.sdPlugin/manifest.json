@@ -1,0 +1,43 @@
+{
+	"Name": "Deck Tools",
+	"Version": "0.1.0.0",
+	"Author": "Cyrill Berg",
+	"Actions": [
+		{
+			"Name": "Paste Image",
+			"UUID": "io.github.bergcyrill.streamdeck-tools.paste-image",
+			"Icon": "imgs/actions/paste-image/icon",
+			"Tooltip": "Pastes a stored GIF, PNG or JPEG into the focused app.",
+			"PropertyInspectorPath": "ui/paste-image.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/paste-image/key",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Category": "Deck Tools",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Custom actions for Stream Deck. Paste Image pastes memes (GIF, PNG, JPEG) from Giphy links, URLs or local files.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "13"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "disabled"
+	},
+	"UUID": "io.github.bergcyrill.streamdeck-tools"
+}

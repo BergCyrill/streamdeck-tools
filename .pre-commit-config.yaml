@@ -1,0 +1,65 @@
+repos:
+  # Basic sanity checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        exclude: \.sdPlugin/manifest\.json$
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  # YAML linting (more strict than check-yaml)
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.37.1
+    hooks:
+      - id: yamllint
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.45.0
+    hooks:
+      - id: markdownlint
+
+  - repo: https://github.com/thoughtworks/talisman
+    rev: 'v1.37.0'
+    hooks:
+      - id: talisman-commit
+
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: 'v4.9.1'
+    hooks:
+      - id: commitizen
+      - id: commitizen-branch
+        stages: [pre-push]
+
+  # TypeScript / Node toolchain (runs from the dev shell)
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier --check
+        entry: npx prettier --check .
+        language: system
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint
+        entry: npx eslint .
+        language: system
+        types_or: [ts, javascript]
+        pass_filenames: false
+
+      - id: tsc
+        name: tsc --noEmit
+        entry: npx tsc --noEmit
+        language: system
+        types: [ts]
+        pass_filenames: false
+
+      - id: vitest
+        name: vitest
+        entry: task test:hook
+        language: system
+        pass_filenames: false

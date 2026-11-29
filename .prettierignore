@@ -1,0 +1,12 @@
+**/bin/
+**/ui/vendor/
+dist/
+flake.lock
+package-lock.json
+.superpowers/
+*.md
+*.yml
+*.yaml
+.markdownlint.json
+# rewritten by `streamdeck pack`; keep its format
+*.sdPlugin/manifest.json

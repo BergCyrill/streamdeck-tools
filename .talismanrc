@@ -1,0 +1,23 @@
+version: "1.0"
+custom_severities:
+- detector: Base64Content
+  severity: low
+fileignoreconfig:
+- filename: flake.lock
+  ignore_detectors: ["filecontent"]
+- filename: package-lock.json
+  ignore_detectors: ["filecontent"]
+- filename: docs/superpowers/plans/2026-11-29-paste-image.md
+  ignore_detectors: ["filecontent"]
+- filename: docs/superpowers/specs/2026-11-29-paste-image-design.md
+  ignore_detectors: ["filecontent"]
+- filename: .envrc
+  ignore_detectors: ["filename"]
+allowed_patterns:
+- key
+- "(?i)key"
+- "[A-Za-z0-9_-]+@2x(\\.png)?"
+- ".* talisman-ignore-line"
+- mail@example.com
+custom_patterns:
+- (?s)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4} # detect mail addresses in code - we do not want that and explicitly allow it

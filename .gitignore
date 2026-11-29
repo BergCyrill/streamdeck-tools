@@ -1,0 +1,17 @@
+# Node.js
+node_modules/
+
+# Stream Deck build output
+*.sdPlugin/bin
+*.sdPlugin/logs
+dist/
+
+# Local secrets
+.env
+.env.*
+
+# Tooling
+.task/
+.direnv/
+coverage/
+.DS_Store
