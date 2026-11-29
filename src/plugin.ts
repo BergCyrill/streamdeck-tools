@@ -15,7 +15,7 @@ streamDeck.actions.registerAction(
 	new PasteImageAction({
 		load: (source) => loadSource(source),
 		store: new ImageStore(defaultStoreRoot()),
-		paste: (file) => runPaste(file),
+		paste: (file, opts) => runPaste(file, opts),
 		readFrame: async (file) => `data:image/png;base64,${(await readFile(file)).toString("base64")}`,
 		sendToPI: async (actionId, payload) => {
 			if (streamDeck.ui.action?.id === actionId) await streamDeck.ui.sendToPropertyInspector(payload);

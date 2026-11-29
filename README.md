@@ -38,6 +38,8 @@ put on the clipboard, the key shows an alert and you can paste with ⌘V yoursel
 4. For animated GIFs, **Display** switches the key between **Still** (default, no CPU cost) and **Animated**
    (played at up to 12 frames per second while the key is visible).
 5. Press the key with a text field focused: the image is pasted as if copied in Finder and pasted with ⌘V.
+   With **On press → Copy only**, the key only puts the image on the clipboard (the key shows a checkmark) and you
+   paste it yourself.
 
 Do not set a custom image on Paste Image keys in the Stream Deck app: a custom image always wins over the image
 the plugin shows.

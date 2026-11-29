@@ -27,13 +27,15 @@ export type KeyLike = {
 	setImage(image?: string): Promise<void>;
 	setSettings(settings: PasteImageSettings): Promise<void>;
 	showAlert(): Promise<void>;
+	showOk(): Promise<void>;
 };
 
 /** Everything with side effects, injected so the action can be tested. */
 export type PasteImageDeps = {
 	load: (source: string) => ReturnType<typeof loadSource>;
 	store: Pick<ImageStore, "put" | "framesInfo" | "framePaths" | "locate" | "has" | "namedPath">;
-	paste: (file: string) => Promise<void>;
+	/** Puts the file on the clipboard; with `keystroke`, also presses ⌘V. */
+	paste: (file: string, opts: { keystroke: boolean }) => Promise<void>;
 	/** Reads a PNG frame and returns it as a data URL. */
 	readFrame: (file: string) => Promise<string>;
 	/** Sends a message to the settings page, if it is open for this key. */
@@ -146,8 +148,10 @@ export class PasteImage extends SingletonAction<PasteImageSettings> {
 			settings = repaired;
 		}
 		const img = this.deps.store.locate(settings.hash!, settings.format!);
+		const copyOnly = settings.onPress === "copy";
 		try {
-			await this.deps.paste(await this.deps.store.namedPath(img, effectiveName(settings)));
+			await this.deps.paste(await this.deps.store.namedPath(img, effectiveName(settings)), { keystroke: !copyOnly });
+			if (copyOnly) await key.showOk(); // nothing else shows that the copy happened
 		} catch (err) {
 			await this.fail(key, settings, (err as Error).message || "Paste failed");
 		}
