@@ -37,4 +37,7 @@ func pressCommandV() throws {
     up.flags = .maskCommand
     down.post(tap: .cghidEventTap)
     up.post(tap: .cghidEventTap)
+    // WindowServer checks the poster's permission by process ID after receiving the events. If we exit
+    // right away, that check finds no process and the keystroke is silently dropped (clipboard only).
+    usleep(300_000)
 }
