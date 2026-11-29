@@ -14,6 +14,14 @@ Requirements: a Mac with Apple Silicon, macOS 13 or later, Stream Deck app 7.1 o
    [latest release](https://github.com/BergCyrill/streamdeck-tools/releases).
 2. Double-click it; the Stream Deck app installs the plugin.
 
+The plugin is not notarized (no paid Apple Developer account), but macOS does not block it: the Stream Deck app
+unpacks it without the "downloaded from the internet" marker (checked with a Safari download of `v0.1.0-rc.1`).
+
+To paste, the plugin presses ⌘V for you, which needs **Accessibility** permission for the Stream Deck app
+(System Settings → Privacy & Security → Accessibility). Many setups already have it, because Stream Deck's own
+hotkey actions need it too. Without it, macOS asks once on the first paste; until it is allowed, the image is only
+put on the clipboard, the key shows an alert and you can paste with ⌘V yourself.
+
 ## Using Paste Image
 
 1. Drag **Deck Tools → Paste Image** onto a key.
