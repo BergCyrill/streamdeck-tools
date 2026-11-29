@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Paste Image Settings</title>
+		<link rel="stylesheet" href="paste-image.css" />
+	</head>
+	<body>
+		<div class="row">
+			<label for="source">Image link</label>
+			<input id="source" type="text" placeholder="Giphy link or image URL" spellcheck="false" />
+		</div>
+		<div class="row">
+			<label for="file">…or file</label>
+			<input id="file" type="file" accept="image/gif,image/png,image/jpeg" />
+		</div>
+		<div class="row">
+			<label for="name">Name</label>
+			<input id="name" type="text" placeholder="file name when pasted" spellcheck="false" />
+		</div>
+		<div class="row" id="display-row" hidden>
+			<label>Display</label>
+			<span class="choices">
+				<label><input type="radio" name="display" value="still" /> Still</label>
+				<label><input type="radio" name="display" value="animated" /> Animated</label>
+			</span>
+		</div>
+		<div class="row">
+			<label></label>
+			<span class="status"
+				><img id="preview" alt="" hidden /><span id="status"></span>
+				<button id="retry" type="button" hidden>Retry</button></span
+			>
+		</div>
+		<script src="paste-image.js"></script>
+	</body>
+</html>
